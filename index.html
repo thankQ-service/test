@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캠핑장 이벤트 프로그램 기획서</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- 달력 라이브러리 (Flatpickr) 추가 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/ko.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        camp: {
+                            50: '#f2fbf5',
+                            100: '#e1f6e8',
+                            500: '#22c55e',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        
+        /* 항상 표시되는 달력(Flatpickr) 디자인 커스텀 */
+        .flatpickr-calendar.inline {
+            width: 100%;
+            box-shadow: none;
+            border: none;
+            padding: 0;
+        }
+        .flatpickr-innerContainer, .flatpickr-rContainer, .flatpickr-days {
+            width: 100%;
+        }
+        .dayContainer {
+            width: 100%;
+            min-width: 100%;
+            justify-content: space-around;
+        }
+        .flatpickr-day.selected {
+            background: #15803d !important;
+            border-color: #15803d !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased py-10">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+                캠핑장 이벤트 프로그램
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                캠핑장의 규모와 예산에 맞춰 자유롭게 선택할 수 있는 단품 프로그램부터,<br class="hidden md:block">
+                번거로움 없이 완벽한 행사를 만들어드리는 올인원 패키지까지 한눈에 비교해 보세요.
+            </p>
+        </header>
+
+        <!-- Section 1: 단품 프로그램 -->
+        <section class="mb-20">
+            <div class="flex items-center mb-8 border-b-2 border-slate-200 pb-4">
+                <i class="fas fa-puzzle-piece text-2xl text-camp-600 text-green-600 mr-3"></i>
+                <h2 class="text-2xl font-bold text-slate-900">맞춤형 단품 프로그램</h2>
+                <span class="ml-4 text-sm font-medium bg-slate-100 text-slate-500 py-1 px-3 rounded-full">원하는 항목만 쏙쏙 골라 담는 구성</span>
+            </div>
+
+            <!-- 레이아웃 정렬(h-full, flex-col, flex-grow, mt-auto) 일괄 적용 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <!-- 공연 프로그램 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow flex flex-col h-full">
+                    <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-music text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">퍼포먼스 & 음악 공연</h3>
+                    <p class="text-sm text-slate-500 mb-4 pb-4 border-b border-slate-100">관객의 눈과 귀를 사로잡는 무대</p>
+                    <ul class="space-y-2 mb-6 text-slate-700 font-medium flex-grow">
+                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2 text-sm"></i> 마술, 버블, 벌룬 퍼포먼스</li>
+                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2 text-sm"></i> K-pop, 7080, 재즈 음악공연</li>
+                    </ul>
+                    <div class="bg-slate-50 rounded-lg p-4 text-center mt-auto">
+                        <span class="block text-sm text-slate-500 mb-1">1개 프로그램 선택 (30분)</span>
+                        <span class="text-2xl font-bold text-slate-900">300,000<span class="text-lg font-medium text-slate-600">원</span></span>
+                        <div class="mt-2 text-xs text-blue-600 font-semibold bg-blue-100 py-1 rounded">
+                            + 간이 음향장비 추가 시 100,000원
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 레크레이션 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow flex flex-col h-full">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-orange-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">레크레이션 & 운동회</h3>
+                    <p class="text-sm text-slate-500 mb-4 pb-4 border-b border-slate-100">다 함께 참여하며 즐기는 활력 프로그램</p>
+                    <ul class="space-y-2 mb-6 text-slate-700 font-medium flex-grow">
+                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2 text-sm"></i> 전문 MC 진행 레크레이션</li>
+                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2 text-sm"></i> 캠퍼 참여형 소규모 운동회</li>
+                    </ul>
+                    <div class="bg-slate-50 rounded-lg p-4 text-center mt-auto">
+                        <span class="block text-sm text-slate-500 mb-1">단품 (1시간)</span>
+                        <span class="text-2xl font-bold text-slate-900">300,000<span class="text-lg font-medium text-slate-600">원</span></span>
+                        <div class="mt-2 text-xs text-orange-600 font-semibold bg-orange-100 py-1 rounded">
+                            + 간이 음향장비 추가 시 100,000원
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 체험 프로그램 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow flex flex-col h-full">
+                    <div class="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-palette text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">상시 체험 프로그램</h3>
+                    <p class="text-sm text-slate-500 mb-4 pb-4 border-b border-slate-100">가족 단위 고객의 만족도를 높이는 부스</p>
+                    <ul class="space-y-2 mb-6 text-slate-700 font-medium flex-grow">
+                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2 text-sm"></i> 캐리커쳐 / 타로카드 / 사주팔자 / 페이스페인팅</li>
+                    </ul>
+                    <div class="bg-slate-50 rounded-lg p-4 text-center mt-auto">
+                        <span class="block text-sm text-slate-500 mb-1">기본 단품 (2~4시간)</span>
+                        <span class="text-xl font-bold text-slate-900 mb-2 block">200,000<span class="text-base font-medium text-slate-600">원</span></span>
+                        
+                        <div class="border-t border-slate-200 pt-2 mt-2 text-sm flex justify-between px-2">
+                            <span class="text-slate-600">키다리 삐에로</span>
+                            <span class="font-bold">350,000원</span>
+                        </div>
+                        <div class="text-sm flex justify-between px-2 mt-1">
+                            <span class="text-slate-600">비누방울 체험</span>
+                            <span class="font-bold">400,000원</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 패키지 프로그램 -->
+        <section class="mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b-2 border-slate-200 pb-4">
+                <div class="flex items-center">
+                    <i class="fas fa-gift text-2xl text-rose-500 mr-3"></i>
+                    <h2 class="text-2xl font-bold text-slate-900">올인원 패키지 <span class="text-rose-500">(추천)</span></h2>
+                </div>
+                <p class="text-slate-500 text-sm mt-2 md:mt-0">단품 조합 대비 합리적인 비용과 완벽한 시스템을 제공합니다.</p>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                <!-- 실속 A -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-full">
+                    <div class="bg-slate-100 py-4 px-6 text-center border-b border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-700">실속 패키지 A</h3>
+                        <p class="text-sm text-slate-500 mt-1">간단명료한 1시간 행사</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-center mb-6">
+                            <span class="text-3xl font-extrabold text-slate-900">70<span class="text-xl font-medium text-slate-500">만원</span></span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-sm text-slate-600 flex-grow">
+                            <li class="flex items-center"><i class="fas fa-clock w-5 text-slate-400"></i> 진행 시간: 1시간</li>
+                            <li class="flex items-center"><i class="fas fa-guitar w-5 text-slate-400"></i> 공연 프로그램 2종</li>
+                            <li class="flex items-center"><i class="fas fa-volume-up w-5 text-slate-400"></i> 간이 음향장비 무료</li>
+                            <li class="flex items-center text-slate-300 line-through"><i class="fas fa-microphone w-5"></i> 레크레이션 제외</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 실속 B -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-blue-200 overflow-hidden flex flex-col relative h-full">
+                    <div class="absolute top-0 right-0 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">가성비 BEST</div>
+                    <div class="bg-blue-50 py-4 px-6 text-center border-b border-blue-100">
+                        <h3 class="text-lg font-bold text-blue-800">실속 패키지 B</h3>
+                        <p class="text-sm text-blue-600 mt-1">풍성한 2시간 구성</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-center mb-6">
+                            <span class="text-3xl font-extrabold text-slate-900">100<span class="text-xl font-medium text-slate-500">만원</span></span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-sm text-slate-600 flex-grow">
+                            <li class="flex items-center font-bold text-slate-800"><i class="fas fa-clock w-5 text-blue-500"></i> 진행 시간: 2시간</li>
+                            <li class="flex items-center"><i class="fas fa-guitar w-5 text-blue-500"></i> 공연 프로그램 2종</li>
+                            <li class="flex items-center font-bold text-slate-800"><i class="fas fa-users w-5 text-blue-500"></i> 레크레이션 포함</li>
+                            <li class="flex items-center"><i class="fas fa-volume-up w-5 text-blue-500"></i> 간이 음향장비 무료</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 풀패키지 A -->
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-amber-400 overflow-hidden flex flex-col relative transform transition-transform hover:-translate-y-1 h-full">
+                    <div class="absolute top-0 right-0 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">인기 추천</div>
+                    <div class="bg-amber-50 py-4 px-6 text-center border-b border-amber-100">
+                        <h3 class="text-lg font-bold text-amber-900">풀패키지 A</h3>
+                        <p class="text-sm text-amber-700 mt-1">전문 시스템이 도입된 고품격 행사</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-center mb-6">
+                            <span class="text-3xl font-extrabold text-slate-900">200<span class="text-xl font-medium text-slate-500">만원</span></span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-sm text-slate-600 flex-grow">
+                            <li class="flex items-center"><i class="fas fa-clock w-5 text-amber-500"></i> 진행 시간: 2시간</li>
+                            <li class="flex items-center font-bold"><i class="fas fa-microphone-alt w-5 text-amber-500"></i> 전문 MC 1명</li>
+                            <li class="flex items-center"><i class="fas fa-guitar w-5 text-amber-500"></i> 공연팀 2팀</li>
+                            <li class="flex items-center font-bold"><i class="fas fa-users w-5 text-amber-500"></i> 레크레이션 포함</li>
+                            <li class="flex items-center"><i class="fas fa-volume-up w-5 text-amber-500"></i> 풀 음향장비 (6kw)</li>
+                            <li class="flex items-center"><i class="fas fa-lightbulb w-5 text-amber-500"></i> 조명장비 (4/4/4)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 풀패키지 B -->
+                <div class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 overflow-hidden flex flex-col relative h-full">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">프리미엄 페스티벌</div>
+                    <div class="bg-slate-800 py-4 px-6 text-center border-b border-slate-700">
+                        <h3 class="text-lg font-bold text-white">풀패키지 B</h3>
+                        <p class="text-sm text-slate-300 mt-1">대규모 캠핑장 맞춤 축제</p>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-center mb-6">
+                            <span class="text-3xl font-extrabold text-white">300<span class="text-xl font-medium text-slate-400">만원</span></span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-sm text-slate-300 flex-grow">
+                            <li class="flex items-center font-bold text-white"><i class="fas fa-clock w-5 text-purple-400"></i> 진행 시간: 4시간</li>
+                            <li class="flex items-center"><i class="fas fa-microphone-alt w-5 text-purple-400"></i> 전문 MC 1명</li>
+                            <li class="flex items-center font-bold text-white"><i class="fas fa-guitar w-5 text-purple-400"></i> 공연팀 4팀</li>
+                            <li class="flex items-center"><i class="fas fa-users w-5 text-purple-400"></i> 레크레이션 포함</li>
+                            <li class="flex items-center"><i class="fas fa-volume-up w-5 text-purple-400"></i> 풀 음향장비 (6kw)</li>
+                            <li class="flex items-center"><i class="fas fa-lightbulb w-5 text-purple-400"></i> 조명장비 (4/4/4)</li>
+                            <li class="flex items-center font-bold text-amber-300"><i class="fas fa-layer-group w-5"></i> 무대설치 (4.5 x 3.6 x 0.6)</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 한눈에 보는 요약 가격표 (새로 추가된 섹션) -->
+        <section class="mb-16 bg-slate-100 rounded-2xl p-6 md:p-8 border border-slate-200">
+            <h3 class="text-xl font-extrabold text-slate-800 mb-6 text-center">📝 한눈에 보는 가격표 <span class="text-sm font-normal text-slate-500 ml-2">(초간단 정리)</span></h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 단품 요약 -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-bold text-camp-700 mb-3 border-b border-slate-100 pb-2">🧩 하나씩 고르기 (단품)</h4>
+                    <ul class="space-y-3 text-slate-700 font-medium text-sm md:text-base">
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-music text-blue-400 w-5 mr-1 text-center"></i> 공연 1팀 (30분)</span> <span>30만 원</span></li>
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-users text-orange-400 w-5 mr-1 text-center"></i> 레크레이션 (1시간)</span> <span>30만 원</span></li>
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-palette text-purple-400 w-5 mr-1 text-center"></i> 체험 부스 (기본)</span> <span>20만 원~</span></li>
+                        <li class="text-xs text-slate-400 mt-2 pt-2 border-t border-slate-100">* 공연이나 레크레이션에 간이 스피커 추가 시 +10만 원</li>
+                    </ul>
+                </div>
+                <!-- 패키지 요약 -->
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-bold text-rose-500 mb-3 border-b border-slate-100 pb-2">🎁 다 같이 묶어서 할인 (패키지)</h4>
+                    <ul class="space-y-3 text-slate-700 font-medium text-sm md:text-base">
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-box text-rose-400 w-5 mr-1 text-center"></i> 실속 A (1시간)</span> <span>70만 원</span></li>
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-box-open text-rose-500 w-5 mr-1 text-center"></i> 실속 B (2시간)</span> <span class="font-bold text-blue-600">100만 원</span></li>
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-crown text-amber-400 w-5 mr-1 text-center"></i> 풀패키지 A (2시간+전문장비)</span> <span class="font-bold text-amber-600">200만 원</span></li>
+                        <li class="flex justify-between items-center"><span class="flex items-center"><i class="fas fa-gem text-purple-500 w-5 mr-1 text-center"></i> 풀패키지 B (4시간+장비+무대)</span> <span>300만 원</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 견적 시뮬레이터 -->
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-bold text-white"><i class="fas fa-calculator mr-2 text-camp-400"></i> 실시간 옵션 선택 및 견적 비교</h2>
+            </div>
+            <div class="p-6 md:p-8 flex flex-col lg:flex-row gap-8">
+                <!-- Left: Select Main Item -->
+                <div class="w-full lg:w-5/12">
+                    
+                    <!-- 1. 행사 일정 선택 -->
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><span class="text-camp-600 mr-1">1.</span> 행사 일정 선택</h3>
+                    <div class="mb-6 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <label for="event_date" class="sr-only">행사 날짜 선택</label>
+                        <!-- 클릭하지 않아도 항상 노출되도록 hidden input 처리 후 라이브러리가 달력을 그림 -->
+                        <input type="text" id="event_date" class="hidden" placeholder="날짜를 선택하세요">
+                    </div>
+
+                    <!-- 2. 프로그램 선택 -->
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><span class="text-camp-600 mr-1">2.</span> 프로그램 선택 <span class="text-xs font-normal text-rose-500 ml-1">(단품/패키지 중복 불가)</span></h3>
+                    <div class="space-y-2">
+                        <!-- 단품 -->
+                        <div class="pb-2">
+                            <p class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">단품 구성 <span class="font-normal normal-case ml-1">(다중 선택 가능)</span></p>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-camp-500 [&:has(input:checked)]:bg-camp-50 mb-2">
+                                <input type="checkbox" name="main_product" value="single_perf" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="handleSingleSelect()">
+                                <span class="ml-3 font-medium text-slate-700">퍼포먼스 & 음악 공연 <span class="text-slate-400 text-sm ml-1 font-normal">(30분 / 30만원)</span></span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-camp-500 [&:has(input:checked)]:bg-camp-50 mb-2">
+                                <input type="checkbox" name="main_product" value="single_rec" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="handleSingleSelect()">
+                                <span class="ml-3 font-medium text-slate-700">레크레이션 & 운동회 <span class="text-slate-400 text-sm ml-1 font-normal">(1시간 / 30만원)</span></span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-camp-500 [&:has(input:checked)]:bg-camp-50 mb-4">
+                                <input type="checkbox" name="main_product" value="single_exp" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="handleSingleSelect()">
+                                <span class="ml-3 font-medium text-slate-700">상시 체험 프로그램 <span class="text-slate-400 text-sm ml-1 font-normal">(2~4시간 / 20만원~)</span></span>
+                            </label>
+                        </div>
+                        <!-- 패키지 -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">올인원 패키지 <span class="font-normal normal-case ml-1">(단일 선택)</span></p>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-rose-500 [&:has(input:checked)]:bg-rose-50 mb-2">
+                                <input type="radio" name="pack_product" value="pack_a" class="w-4 h-4 text-rose-500 focus:ring-rose-500" onchange="handlePackageSelect()">
+                                <span class="ml-3 font-medium text-slate-700">실속 패키지 A <span class="text-slate-400 text-sm ml-1 font-normal">(1시간 / 70만원)</span></span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-rose-500 [&:has(input:checked)]:bg-rose-50 mb-2">
+                                <input type="radio" name="pack_product" value="pack_b" class="w-4 h-4 text-rose-500 focus:ring-rose-500" onchange="handlePackageSelect()">
+                                <span class="ml-3 font-bold text-blue-600">실속 패키지 B <span class="text-slate-400 text-sm ml-1 font-normal">(2시간 / 100만원)</span></span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-rose-500 [&:has(input:checked)]:bg-rose-50 mb-2">
+                                <input type="radio" name="pack_product" value="pack_full_a" class="w-4 h-4 text-rose-500 focus:ring-rose-500" onchange="handlePackageSelect()">
+                                <span class="ml-3 font-bold text-amber-600">풀패키지 A <span class="text-slate-400 text-sm ml-1 font-normal">(2시간 / 200만원)</span></span>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition-colors [&:has(input:checked)]:border-rose-500 [&:has(input:checked)]:bg-rose-50 mb-2">
+                                <input type="radio" name="pack_product" value="pack_full_b" class="w-4 h-4 text-rose-500 focus:ring-rose-500" onchange="handlePackageSelect()">
+                                <span class="ml-3 font-medium text-slate-700">풀패키지 B <span class="text-slate-400 text-sm ml-1 font-normal">(4시간 / 300만원)</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Detail Options & Final Price -->
+                <div class="w-full lg:w-7/12 flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b pb-2"><span class="text-camp-600 mr-1">3.</span> 세부 옵션 선택</h3>
+                    <div id="detail_options" class="flex-grow min-h-[150px] mb-6 space-y-4">
+                        
+                        <!-- 안내 메시지 (기본 상태) -->
+                        <div id="opt_placeholder" class="h-full min-h-[150px] flex items-center justify-center border-2 border-dashed border-slate-200 rounded-xl bg-slate-50 text-slate-400 text-sm transition-all">
+                            좌측에서 프로그램을 먼저 선택해 주세요.
+                        </div>
+
+                        <!-- 1. 단품: 퍼포먼스 & 음악 공연 옵션 -->
+                        <div id="opt_single_perf" class="hidden p-4 border border-blue-100 rounded-lg bg-blue-50/30">
+                            <label class="block text-sm font-bold text-slate-800 mb-3"><i class="fas fa-music text-blue-500 mr-2"></i>[단품] 퍼포먼스 & 음악 공연 선택 <span class="text-xs font-normal text-slate-500 ml-1">(1팀당 30분, 30만원 합산)</span></label>
+                            <div class="grid grid-cols-2 gap-2 bg-white p-3 rounded border border-slate-200">
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="perf_option" value="300000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-2 text-sm text-slate-700">마술 퍼포먼스</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="perf_option" value="300000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-2 text-sm text-slate-700">버블 퍼포먼스</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="perf_option" value="300000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-2 text-sm text-slate-700">벌룬 퍼포먼스</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="perf_option" value="300000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-2 text-sm text-slate-700">K-pop 커버댄스</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="perf_option" value="300000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-2 text-sm text-slate-700">7080 라이브</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="perf_option" value="300000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-2 text-sm text-slate-700">재즈 밴드</span>
+                                </label>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-blue-200/50">
+                                <label class="flex items-center cursor-pointer p-2 hover:bg-white rounded transition-colors">
+                                    <input type="checkbox" id="add_sound_perf" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="syncSoundCheckbox(this)">
+                                    <span class="ml-3 font-medium text-slate-700 flex-grow text-sm">간이 음향장비 추가 (단일 적용)</span>
+                                    <span class="font-bold text-camp-600 text-sm">+ 100,000원</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2. 단품: 레크레이션 옵션 -->
+                        <div id="opt_single_rec" class="hidden p-4 border border-orange-100 rounded-lg bg-orange-50/30">
+                            <label class="block text-sm font-bold text-slate-800 mb-3"><i class="fas fa-users text-orange-500 mr-2"></i>[단품] 레크레이션 옵션 <span class="text-xs font-normal text-slate-500 ml-1">(1시간, 기본 30만원)</span></label>
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <label class="flex items-center cursor-pointer p-2 hover:bg-slate-50 rounded transition-colors">
+                                    <input type="checkbox" id="add_sound" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="syncSoundCheckbox(this)">
+                                    <span class="ml-3 font-medium text-slate-700 flex-grow text-sm">간이 음향장비 추가 (단일 적용)</span>
+                                    <span class="font-bold text-camp-600 text-sm">+ 100,000원</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3. 단품: 상시 체험 프로그램 옵션 -->
+                        <div id="opt_single_exp" class="hidden p-4 border border-purple-100 rounded-lg bg-purple-50/30">
+                            <label class="block text-sm font-bold text-slate-800 mb-3"><i class="fas fa-palette text-purple-500 mr-2"></i>[단품] 체험 프로그램 옵션 <span class="text-xs font-normal text-slate-500 ml-1">(미선택 시 기본 20만원 적용)</span></label>
+                            <div class="space-y-1 bg-white p-3 rounded border border-slate-200">
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="exp_option" value="200000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-3 text-sm font-medium text-slate-700 flex-grow">캐리커쳐</span>
+                                    <span class="text-sm font-bold text-slate-600">200,000원</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="exp_option" value="200000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-3 text-sm font-medium text-slate-700 flex-grow">타로카드</span>
+                                    <span class="text-sm font-bold text-slate-600">200,000원</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="exp_option" value="200000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-3 text-sm font-medium text-slate-700 flex-grow">사주팔자</span>
+                                    <span class="text-sm font-bold text-slate-600">200,000원</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="exp_option" value="200000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-3 text-sm font-medium text-slate-700 flex-grow">페이스페인팅</span>
+                                    <span class="text-sm font-bold text-slate-600">200,000원</span>
+                                </label>
+                                <div class="border-t border-slate-100 my-2 pt-2"></div>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="exp_option" value="350000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-3 text-sm font-medium text-slate-700 flex-grow">키다리 삐에로</span>
+                                    <span class="text-sm font-bold text-slate-600">350,000원</span>
+                                </label>
+                                <label class="flex items-center p-2 rounded hover:bg-slate-50 cursor-pointer transition-colors">
+                                    <input type="checkbox" name="exp_option" value="400000" class="w-4 h-4 text-camp-600 border-slate-300 rounded focus:ring-camp-500" onchange="calculateTotal()">
+                                    <span class="ml-3 text-sm font-medium text-slate-700 flex-grow">비누방울 체험</span>
+                                    <span class="text-sm font-bold text-slate-600">400,000원</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 4. 패키지 옵션 -->
+                        <div id="opt_package" class="hidden p-4 border border-rose-100 rounded-lg bg-rose-50">
+                            <label class="block text-sm font-bold text-slate-800 mb-3"><i class="fas fa-gift text-rose-500 mr-2"></i>[패키지] 포함 공연 구성 선택</label>
+                            <div id="pack_sel_container">
+                                <!-- JS에서 옵션 자동 생성됨 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Comparison & Value Banner (비교 및 가치 제안 배너) -->
+                    <div id="comparison_banner" class="hidden mb-4 p-5 rounded-xl border transition-all duration-300">
+                        <!-- JS에서 내용 동적 렌더링 -->
+                    </div>
+
+                    <!-- Total Price -->
+                    <div class="bg-slate-900 rounded-xl p-6 shadow-sm text-white">
+                        <div class="flex justify-between items-end mb-4 border-b border-slate-700 pb-4">
+                            <div>
+                                <span class="block text-slate-400 font-medium text-sm mb-1" id="selected_date_display"><i class="far fa-calendar-check mr-1"></i> 선택 일정: 미정</span>
+                                <span class="block text-slate-400 font-medium text-sm mb-1" id="total_time_display"><i class="far fa-clock mr-1"></i> 예상 진행 시간: 0분</span>
+                                <span class="text-white font-bold mt-2 block">최종 결제 예상 금액</span>
+                            </div>
+                            <span class="text-3xl font-extrabold text-camp-400" id="total_price_display">0<span class="text-lg font-medium text-slate-300 ml-1">원</span></span>
+                        </div>
+                        
+                        <!-- 예약 전 안내 문구 추가 -->
+                        <div class="mb-4 p-3 bg-slate-800 rounded-lg border border-slate-700 flex items-start">
+                            <i class="fas fa-info-circle text-camp-400 mt-0.5 mr-2 text-sm flex-shrink-0"></i>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                선택하신 옵션과 일정에 대해 담당자가 정확하고 친절한 유선 상담을 도와드릴 예정입니다. 편안한 마음으로 견적을 확인하고 예약을 진행해 보세요.
+                            </p>
+                        </div>
+
+                        <button class="w-full bg-camp-600 hover:bg-camp-500 text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center shadow-md">
+                            <i class="fas fa-shopping-cart mr-2"></i> 이 구성으로 견적서 출력 / 예약
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 기능 구현 스크립트 -->
+    <script>
+        // 상품 데이터 (비교 로직을 위한 origPrice(단품 구성 시 가치) 추가)
+        const products = {
+            'single_perf': { price: 300000, type: 'perf', timeMins: 30 },
+            'single_rec': { price: 300000, type: 'rec', timeMins: 60 },
+            'single_exp': { price: 200000, type: 'exp', timeMins: 120 }, // 평균 2시간 잡음
+            'pack_a': { price: 700000, type: 'pack', count: 2, timeText: '1시간', origPrice: 800000, desc: '공연 2팀 + 간이 음향장비' },
+            'pack_b': { price: 1000000, type: 'pack', count: 2, timeText: '2시간', origPrice: 1200000, desc: '공연 2팀 + 레크레이션 + 전문 MC + 간이 음향장비' },
+            'pack_full_a': { price: 2000000, type: 'pack', count: 2, timeText: '2시간', origPrice: 2800000, desc: '공연 2팀 + 레크/MC + 풀 음향(6kw) + 조명 세팅' },
+            'pack_full_b': { price: 3000000, type: 'pack', count: 4, timeText: '4시간', origPrice: 4300000, desc: '공연 4팀 + 레크/MC + 대형 시스템 + 무대 설치' }
+        };
+
+        // 1. 단품/패키지 상호 배타적 선택 로직
+        function handleSingleSelect() {
+            // 단품을 클릭하면 선택된 패키지 라디오 버튼 모두 해제
+            document.querySelectorAll('input[name="pack_product"]').forEach(r => r.checked = false);
+            updateEstimate();
+        }
+
+        function handlePackageSelect() {
+            // 패키지를 클릭하면 선택된 단품 체크박스 모두 해제
+            document.querySelectorAll('input[name="main_product"]').forEach(c => c.checked = false);
+            updateEstimate();
+        }
+
+        // 옵션 영역 렌더링 함수
+        function updateEstimate() {
+            const singlePerf = document.querySelector('input[value="single_perf"]').checked;
+            const singleRec = document.querySelector('input[value="single_rec"]').checked;
+            const singleExp = document.querySelector('input[value="single_exp"]').checked;
+            const selectedPackage = document.querySelector('input[name="pack_product"]:checked')?.value;
+
+            // 각 단품별 옵션 영역 보이기/숨기기
+            document.getElementById('opt_single_perf').classList.toggle('hidden', !singlePerf);
+            document.getElementById('opt_single_rec').classList.toggle('hidden', !singleRec);
+            document.getElementById('opt_single_exp').classList.toggle('hidden', !singleExp);
+
+            // 패키지 영역 렌더링
+            const packContainer = document.getElementById('opt_package');
+            const packSelContainer = document.getElementById('pack_sel_container');
+            
+            if (selectedPackage) {
+                packContainer.classList.remove('hidden');
+                const count = products[selectedPackage].count;
+                let selHtml = '';
+                for(let i = 1; i <= count; i++) {
+                    selHtml += `
+                        <div class="mb-3 last:mb-0">
+                            <label class="block text-xs font-bold text-slate-600 mb-1">공연팀 ${i}</label>
+                            <select class="w-full border-slate-300 rounded-md shadow-sm focus:border-rose-500 focus:ring focus:ring-rose-200 p-2 border bg-white text-sm" onchange="calculateTotal()">
+                                <option value="">-- 선호하는 공연 테마를 선택하세요 --</option>
+                                <option value="마술">마술 퍼포먼스</option>
+                                <option value="버블">버블 퍼포먼스</option>
+                                <option value="벌룬">벌룬 퍼포먼스</option>
+                                <option value="kpop">K-pop 커버댄스</option>
+                                <option value="7080">7080 라이브</option>
+                                <option value="재즈">재즈 밴드</option>
+                            </select>
+                        </div>
+                    `;
+                }
+                packSelContainer.innerHTML = selHtml;
+            } else {
+                packContainer.classList.add('hidden');
+                packSelContainer.innerHTML = '';
+            }
+
+            // 날짜 업데이트 반영
+            const dateInput = document.getElementById('event_date').value;
+            const dateDisplay = document.getElementById('selected_date_display');
+            if(dateInput) {
+                dateDisplay.innerHTML = `<i class="far fa-calendar-check mr-1"></i> 선택 일정: ${dateInput}`;
+            } else {
+                dateDisplay.innerHTML = `<i class="far fa-calendar-check mr-1"></i> 선택 일정: 미정`;
+            }
+
+            // 안내 메시지 토글
+            const hasAnySelection = singlePerf || singleRec || singleExp || selectedPackage;
+            document.getElementById('opt_placeholder').classList.toggle('hidden', hasAnySelection);
+
+            calculateTotal(); 
+        }
+
+        // 음향장비 체크박스 동기화 (중복 방지)
+        function syncSoundCheckbox(element) {
+            const isChecked = element.checked;
+            const soundPerf = document.getElementById('add_sound_perf');
+            const soundRec = document.getElementById('add_sound');
+            
+            if (soundPerf) soundPerf.checked = isChecked;
+            if (soundRec) soundRec.checked = isChecked;
+            
+            calculateTotal();
+        }
+
+        // 패키지 이름 반환 헬퍼 함수
+        function getPackageName(price) {
+            if(price === 700000) return '실속 패키지 A';
+            if(price === 1000000) return '실속 패키지 B';
+            if(price === 2000000) return '풀패키지 A';
+            if(price === 3000000) return '풀패키지 B';
+            return '패키지';
+        }
+
+        // 총 결제 금액 계산 및 비교 배너 렌더링 (SaaS 업셀링 모델 적용)
+        function calculateTotal() {
+            let total = 0; 
+            let totalTimeMins = 0;
+            let timeText = "0분";
+            let hasSoundAdded = false;
+
+            const singlePerf = document.querySelector('input[value="single_perf"]').checked;
+            const singleRec = document.querySelector('input[value="single_rec"]').checked;
+            const singleExp = document.querySelector('input[value="single_exp"]').checked;
+            const selectedPackage = document.querySelector('input[name="pack_product"]:checked')?.value;
+            
+            const banner = document.getElementById('comparison_banner');
+
+            if (selectedPackage) {
+                // --- 패키지 선택 시 (할인 영수증 모델) ---
+                const packData = products[selectedPackage];
+                total = packData.price;
+                timeText = packData.timeText;
+                const savings = packData.origPrice - total;
+                const savePercent = Math.round((savings / packData.origPrice) * 100);
+
+                banner.classList.remove('hidden', 'bg-gradient-to-r', 'from-blue-50', 'to-indigo-50', 'border-blue-200');
+                banner.classList.add('bg-slate-900', 'border-slate-800');
+                
+                banner.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center text-white">
+                            <div class="w-12 h-12 rounded-full bg-rose-500 flex items-center justify-center mr-4 shadow-lg flex-shrink-0">
+                                <i class="fas fa-check text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1 tracking-tight">패키지 번들 할인 적용 완료</h4>
+                                <p class="text-slate-400 text-sm">개별 섭외 대비 가장 합리적인 조건입니다.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 rounded-lg p-4 w-full sm:w-auto border border-slate-700 min-w-[280px]">
+                            <div class="flex justify-between text-sm text-slate-400 line-through mb-1">
+                                <span>단품 개별 섭외 정상가</span>
+                                <span>${packData.origPrice.toLocaleString()}원</span>
+                            </div>
+                            <div class="flex justify-between font-extrabold text-white text-lg mb-2 pb-2 border-b border-slate-700">
+                                <span>패키지 특별가</span>
+                                <span>${total.toLocaleString()}원</span>
+                            </div>
+                            <div class="text-rose-400 text-sm font-bold flex justify-between items-center">
+                                <span>절약하신 금액</span>
+                                <span class="bg-rose-500/20 px-2 py-1 rounded border border-rose-500/30">총 ${savings.toLocaleString()}원 (${savePercent}%)</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            } else if (singlePerf || singleRec || singleExp) {
+                // --- 단품 선택 시 (업셀링 비교 모델) ---
+                
+                // 1. 공연
+                if (singlePerf) {
+                    const checkedPerfs = document.querySelectorAll('input[name="perf_option"]:checked');
+                    if (checkedPerfs.length === 0) {
+                        total += 300000;
+                        totalTimeMins += 30;
+                    } else {
+                        checkedPerfs.forEach(option => {
+                            total += parseInt(option.value);
+                            totalTimeMins += 30; 
+                        });
+                    }
+                    if (document.getElementById('add_sound_perf')?.checked) hasSoundAdded = true;
+                }
+
+                // 2. 레크레이션
+                if (singleRec) {
+                    total += 300000;
+                    totalTimeMins += 60;
+                    if (document.getElementById('add_sound')?.checked) hasSoundAdded = true;
+                }
+
+                // 음향 장비 1회 합산
+                if (hasSoundAdded) total += 100000;
+
+                // 3. 체험
+                if (singleExp) {
+                    const checkedOptions = document.querySelectorAll('input[name="exp_option"]:checked');
+                    if (checkedOptions.length === 0) {
+                        total += 200000;
+                    } else {
+                        checkedOptions.forEach(option => {
+                            total += parseInt(option.value);
+                        });
+                    }
+                    totalTimeMins += 120;
+                }
+
+                // 시간 텍스트 변환
+                const hours = Math.floor(totalTimeMins / 60);
+                const mins = totalTimeMins % 60;
+                timeText = hours > 0 ? `${hours}시간 ${mins > 0 ? mins + '분' : ''}` : `${mins}분`;
+                if(singleExp) timeText += ` (상시체험 별도)`;
+
+                // 타겟 패키지 도출 (업셀링 로직)
+                let targetPack = null;
+                // 체험 프로그램만 선택한 경우가 아닐 때 업셀링 작동
+                if (!singleExp || singlePerf || singleRec) {
+                    if (total >= 300000 && total < 700000) targetPack = products['pack_a'];
+                    else if (total >= 700000 && total < 1000000) targetPack = products['pack_b'];
+                    else if (total >= 1000000 && total < 2000000) targetPack = products['pack_full_a'];
+                    else if (total >= 2000000 && total < 3000000) targetPack = products['pack_full_b'];
+                }
+
+                if (targetPack) {
+                    const diffPrice = targetPack.price - total;
+                    const targetPackName = getPackageName(targetPack.price);
+
+                    banner.classList.remove('hidden', 'bg-slate-900', 'border-slate-800');
+                    banner.classList.add('bg-gradient-to-r', 'from-blue-50', 'to-indigo-50', 'border-blue-200');
+
+                    // 단품 vs 추천 패키지 직관적 비교 뷰
+                    banner.innerHTML = `
+                        <div class="mb-4">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider shadow-sm">Smart Upgrade</span>
+                            <h4 class="font-extrabold text-slate-800 mt-2 text-lg">단품 조합보다 더 나은 대안이 있습니다.</h4>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            
+                            <!-- 현재 선택 (Current Plan) -->
+                            <div class="bg-white/80 rounded-xl p-4 border border-blue-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-500 mb-2">현재 선택하신 단품 구성</div>
+                                    <div class="text-slate-700 text-sm mb-4 space-y-1">
+                                        <p><i class="fas fa-clock text-slate-400 w-4 text-center mr-1"></i> 총 ${timeText}</p>
+                                        <p>${hasSoundAdded ? '<i class="fas fa-volume-up text-blue-500 w-4 text-center mr-1"></i> 간이 음향 포함' : '<i class="fas fa-exclamation-triangle text-amber-500 w-4 text-center mr-1"></i> 장비 미포함 (별도 섭외 필요)'}</p>
+                                    </div>
+                                </div>
+                                <div class="text-xl font-bold text-slate-800 border-t border-slate-200 pt-3">${total.toLocaleString()}원</div>
+                            </div>
+                            
+                            <!-- 업그레이드 추천 (Pro Plan) -->
+                            <div class="bg-white rounded-xl p-4 border-2 border-blue-500 shadow-md relative flex flex-col justify-between transform transition hover:-translate-y-1">
+                                ${diffPrice > 0 ? `<div class="absolute -top-3 -right-3 bg-rose-500 text-white px-3 py-1 rounded-full font-bold text-sm shadow-md animate-pulse">+${(diffPrice/10000).toLocaleString()}만 추가 시</div>` : `<div class="absolute -top-3 -right-3 bg-blue-500 text-white px-3 py-1 rounded-full font-bold text-sm shadow-md">비용 절약 구간</div>`}
+                                <div>
+                                    <div class="text-sm font-bold text-blue-700 mb-2">추천 옵션: ${targetPackName}</div>
+                                    <div class="text-slate-800 text-sm mb-4 space-y-1 font-medium">
+                                        <p><i class="fas fa-star text-amber-400 w-4 text-center mr-1"></i> 보장 시간: ${targetPack.timeText}</p>
+                                        <p><i class="fas fa-gift text-rose-400 w-4 text-center mr-1"></i> ${targetPack.desc}</p>
+                                    </div>
+                                </div>
+                                <div class="text-xl font-extrabold text-blue-700 border-t border-blue-100 pt-3 flex justify-between items-center">
+                                    <span>${targetPack.price.toLocaleString()}원</span>
+                                    <span class="text-xs font-normal text-blue-500 underline cursor-pointer" onclick="document.querySelector('input[value=\\'${selectedPackage ? selectedPackage : (targetPack.price===700000?'pack_a':targetPack.price===1000000?'pack_b':targetPack.price===2000000?'pack_full_a':'pack_full_b')}\\']').click()">이 패키지 선택</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    banner.classList.add('hidden');
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            // 하단 텍스트 업데이트
+            document.getElementById('total_time_display').innerHTML = `<i class="far fa-clock mr-1"></i> 예상 진행 시간: ${timeText}`;
+            document.getElementById('total_price_display').innerHTML = total.toLocaleString() + '<span class="text-lg font-medium text-slate-300 ml-1">원</span>';
+        }
+
+        // 달력(Flatpickr) 초기화 및 항상 노출 설정
+        document.addEventListener('DOMContentLoaded', function() {
+            flatpickr("#event_date", {
+                inline: true,         // 페이지 로드 시 항상 펼쳐진 상태로 표시
+                locale: "ko",         // 한국어 로케일 적용
+                minDate: "today",     // 과거 날짜는 선택할 수 없도록 방지
+                onChange: function(selectedDates, dateStr, instance) {
+                    updateEstimate(); // 날짜 선택 시 견적서에 즉각 반영
+                }
+            });
+        });
+    </script>
+</body>
+</html>
